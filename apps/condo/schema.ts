@@ -49008,6 +49008,7 @@ export type Mutation = {
    */
   sendB2BAppPushMessage?: Maybe<SendB2BAppPushMessageOutput>;
   sendB2CAppPushMessage?: Maybe<SendB2CAppPushMessageOutput>;
+  sendDTMFToB2CApp?: Maybe<SendDtmfToB2CAppOutput>;
   /**
    * Sends message of specified type to specified contact
    *
@@ -58908,6 +58909,11 @@ export type MutationSendB2BAppPushMessageArgs = {
 
 export type MutationSendB2CAppPushMessageArgs = {
   data: SendB2CAppPushMessageInput;
+};
+
+
+export type MutationSendDtmfToB2CAppArgs = {
+  data: SendDtmfToB2CAppInput;
 };
 
 
@@ -89924,6 +89930,26 @@ export enum SendB2CAppPushMessageType {
   CanceledCallMessagePush = 'CANCELED_CALL_MESSAGE_PUSH',
   VoipIncomingCallMessage = 'VOIP_INCOMING_CALL_MESSAGE'
 }
+
+export type SendDtmfToB2CAppData = {
+  /** Code for opening intercom, same which was sent in voip call */
+  dtmfCode: Scalars['String']['input'];
+};
+
+export type SendDtmfToB2CAppInput = {
+  app: B2CAppWhereUniqueInput;
+  /** Same "callId" which been sent in sendVoIPStartMessage */
+  callId: Scalars['String']['input'];
+  data: SendDtmfToB2CAppData;
+  dv: Scalars['Int']['input'];
+  sender: SenderFieldInput;
+};
+
+export type SendDtmfToB2CAppOutput = {
+  __typename?: 'SendDTMFToB2CAppOutput';
+  /** "OK" string, otherwise an error will be thrown */
+  status: Scalars['String']['output'];
+};
 
 export type SendMessageInput = {
   dv: Scalars['Int']['input'];
