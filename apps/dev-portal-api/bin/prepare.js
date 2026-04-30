@@ -10,6 +10,7 @@ const {
     getAppEnvValue,
     updateAppEnvFile,
     safeExec,
+    registerAppProxy,
 } = require('@open-condo/cli')
 
 const APP_NAME = path.basename(path.resolve(__dirname, '..'))
@@ -87,6 +88,10 @@ async function main () {
     const redirectUrl = `${portalWebDomain}/api/oidc/callback`
     const oidcConf = await prepareCondoAppOidcConfig(APP_NAME, { redirectUrl })
     await updateAppEnvFile(APP_NAME, 'OIDC_CONDO_CLIENT_CONFIG', JSON.stringify({ ...oidcConf, scope: 'openid phone' }))
+
+    // STEP 5. Register proxy
+    const { proxyId, proxySecret } = await registerAppProxy('condo', 'dev-portal-api')
+    await updateAppEnvFile(APP_NAME, 'CONDO_PROXY_CONFIG', JSON.stringify({ proxyId, proxySecret }))
 }
 
 main().then(() => {
