@@ -644,6 +644,8 @@ const MESSAGE_META = {
             stun: { required: false },
             codec: { required: false },
             callStatusToken: { required: false },
+            organizationId: { required: false },
+            propertyId: { required: false },
         },
     },
     [CANCELED_CALL_MESSAGE_PUSH_TYPE]: {
