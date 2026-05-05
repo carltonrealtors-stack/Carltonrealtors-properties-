@@ -7968,6 +7968,8 @@ export type B2CApp = {
   importId?: Maybe<Scalars['String']['output']>;
   /**  Name of the system from which object was imported  */
   importRemoteSystem?: Maybe<Scalars['String']['output']>;
+  /**  Configuration for intercom related api, supported by b2c app  */
+  intercomConfig?: Maybe<B2CAppIntercomConfig>;
   /**  Controls whether the mini-app can use “ble beacon bg” device permission  */
   isBleBeaconBgAllowed?: Maybe<Scalars['Boolean']['output']>;
   /**  Controls whether the mini-app can use “ble central bg” device permission  */
@@ -9227,6 +9229,7 @@ export type B2CAppCreateInput = {
   dv?: InputMaybe<Scalars['Int']['input']>;
   importId?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig?: InputMaybe<B2CAppIntercomConfigRelateToOneInput>;
   isBleBeaconBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBleCentralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBlePeripheralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -9274,6 +9277,7 @@ export type B2CAppHistoryRecord = {
   id: Scalars['ID']['output'];
   importId?: Maybe<Scalars['String']['output']>;
   importRemoteSystem?: Maybe<Scalars['String']['output']>;
+  intercomConfig?: Maybe<Scalars['String']['output']>;
   isBleBeaconBgAllowed?: Maybe<Scalars['Boolean']['output']>;
   isBleCentralBgAllowed?: Maybe<Scalars['Boolean']['output']>;
   isBlePeripheralBgAllowed?: Maybe<Scalars['Boolean']['output']>;
@@ -9310,6 +9314,7 @@ export type B2CAppHistoryRecordCreateInput = {
   history_id?: InputMaybe<Scalars['String']['input']>;
   importId?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig?: InputMaybe<Scalars['String']['input']>;
   isBleBeaconBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBleCentralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBlePeripheralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -9352,6 +9357,7 @@ export type B2CAppHistoryRecordUpdateInput = {
   history_id?: InputMaybe<Scalars['String']['input']>;
   importId?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig?: InputMaybe<Scalars['String']['input']>;
   isBleBeaconBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBleCentralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBlePeripheralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -9508,6 +9514,10 @@ export type B2CAppHistoryRecordWhereInput = {
   importRemoteSystem_not_starts_with_i?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem_starts_with?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  intercomConfig_not?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   isBleBeaconBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBleBeaconBgAllowed_not?: InputMaybe<Scalars['Boolean']['input']>;
   isBleCentralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -9612,6 +9622,366 @@ export type B2CAppHistoryRecordsCreateInput = {
 
 export type B2CAppHistoryRecordsUpdateInput = {
   data?: InputMaybe<B2CAppHistoryRecordUpdateInput>;
+  id: Scalars['ID']['input'];
+};
+
+/**  B2CAppIntercomConfig  */
+export type B2CAppIntercomConfig = {
+  __typename?: 'B2CAppIntercomConfig';
+  /**
+   * This virtual field will be resolved in one of the following ways (in this order):
+   *  1. Execution of 'labelResolver' set on the B2CAppIntercomConfig List config, or
+   *  2. As an alias to the field set on 'labelField' in the B2CAppIntercomConfig List config, or
+   *  3. As an alias to a 'name' field on the B2CAppIntercomConfig List (if one exists), or
+   *  4. As an alias to the 'id' field on the B2CAppIntercomConfig List.
+   */
+  _label_?: Maybe<Scalars['String']['output']>;
+  /**  Bearer token to include in requests.  */
+  accessToken?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['String']['output']>;
+  /**  Identifies a user, which has created this record. It is a technical connection, that can represent real users, as well as automated systems (bots, scripts). This field should not participate in business logic.  */
+  createdBy?: Maybe<User>;
+  deletedAt?: Maybe<Scalars['String']['output']>;
+  /**  Data structure Version  */
+  dv?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  newId?: Maybe<Scalars['String']['output']>;
+  /**  Url to send dtmf code for intercom. CallId and meta information are sent.  */
+  sendDTMFUrl?: Maybe<Scalars['String']['output']>;
+  /**  Client-side device identification used for the anti-fraud detection. Example `{ "dv":1, "fingerprint":"VaxSw2aXZa"}`. Where the `fingerprint` should be the same for the same devices and it's not linked to the user ID. It's the device ID like browser / mobile application / remote system  */
+  sender?: Maybe<SenderField>;
+  updatedAt?: Maybe<Scalars['String']['output']>;
+  /**  Identifies a user, which has updated this record. It is a technical connection, that can represent real users, as well as automated systems (bots, scripts). This field should not participate in business logic.  */
+  updatedBy?: Maybe<User>;
+  v?: Maybe<Scalars['Int']['output']>;
+};
+
+export type B2CAppIntercomConfigCreateInput = {
+  accessToken?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  createdBy?: InputMaybe<UserRelateToOneInput>;
+  deletedAt?: InputMaybe<Scalars['String']['input']>;
+  dv?: InputMaybe<Scalars['Int']['input']>;
+  newId?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl?: InputMaybe<Scalars['String']['input']>;
+  sender?: InputMaybe<SenderFieldInput>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+  updatedBy?: InputMaybe<UserRelateToOneInput>;
+  v?: InputMaybe<Scalars['Int']['input']>;
+};
+
+/**  A keystone list  */
+export type B2CAppIntercomConfigHistoryRecord = {
+  __typename?: 'B2CAppIntercomConfigHistoryRecord';
+  /**
+   * This virtual field will be resolved in one of the following ways (in this order):
+   *  1. Execution of 'labelResolver' set on the B2CAppIntercomConfigHistoryRecord List config, or
+   *  2. As an alias to the field set on 'labelField' in the B2CAppIntercomConfigHistoryRecord List config, or
+   *  3. As an alias to a 'name' field on the B2CAppIntercomConfigHistoryRecord List (if one exists), or
+   *  4. As an alias to the 'id' field on the B2CAppIntercomConfigHistoryRecord List.
+   */
+  _label_?: Maybe<Scalars['String']['output']>;
+  accessToken?: Maybe<Scalars['JSON']['output']>;
+  createdAt?: Maybe<Scalars['String']['output']>;
+  createdBy?: Maybe<Scalars['String']['output']>;
+  deletedAt?: Maybe<Scalars['String']['output']>;
+  dv?: Maybe<Scalars['Int']['output']>;
+  history_action?: Maybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>;
+  history_date?: Maybe<Scalars['String']['output']>;
+  history_id?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  newId?: Maybe<Scalars['JSON']['output']>;
+  sendDTMFUrl?: Maybe<Scalars['String']['output']>;
+  sender?: Maybe<Scalars['JSON']['output']>;
+  updatedAt?: Maybe<Scalars['String']['output']>;
+  updatedBy?: Maybe<Scalars['String']['output']>;
+  v?: Maybe<Scalars['Int']['output']>;
+};
+
+export type B2CAppIntercomConfigHistoryRecordCreateInput = {
+  accessToken?: InputMaybe<Scalars['JSON']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  createdBy?: InputMaybe<Scalars['String']['input']>;
+  deletedAt?: InputMaybe<Scalars['String']['input']>;
+  dv?: InputMaybe<Scalars['Int']['input']>;
+  history_action?: InputMaybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>;
+  history_date?: InputMaybe<Scalars['String']['input']>;
+  history_id?: InputMaybe<Scalars['String']['input']>;
+  newId?: InputMaybe<Scalars['JSON']['input']>;
+  sendDTMFUrl?: InputMaybe<Scalars['String']['input']>;
+  sender?: InputMaybe<Scalars['JSON']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+  updatedBy?: InputMaybe<Scalars['String']['input']>;
+  v?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export enum B2CAppIntercomConfigHistoryRecordHistoryActionType {
+  C = 'c',
+  D = 'd',
+  U = 'u'
+}
+
+export type B2CAppIntercomConfigHistoryRecordUpdateInput = {
+  accessToken?: InputMaybe<Scalars['JSON']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  createdBy?: InputMaybe<Scalars['String']['input']>;
+  deletedAt?: InputMaybe<Scalars['String']['input']>;
+  dv?: InputMaybe<Scalars['Int']['input']>;
+  history_action?: InputMaybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>;
+  history_date?: InputMaybe<Scalars['String']['input']>;
+  history_id?: InputMaybe<Scalars['String']['input']>;
+  newId?: InputMaybe<Scalars['JSON']['input']>;
+  sendDTMFUrl?: InputMaybe<Scalars['String']['input']>;
+  sender?: InputMaybe<Scalars['JSON']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+  updatedBy?: InputMaybe<Scalars['String']['input']>;
+  v?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type B2CAppIntercomConfigHistoryRecordWhereInput = {
+  AND?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigHistoryRecordWhereInput>>>;
+  OR?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigHistoryRecordWhereInput>>>;
+  accessToken?: InputMaybe<Scalars['JSON']['input']>;
+  accessToken_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  accessToken_not?: InputMaybe<Scalars['JSON']['input']>;
+  accessToken_not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  createdAt_gt?: InputMaybe<Scalars['String']['input']>;
+  createdAt_gte?: InputMaybe<Scalars['String']['input']>;
+  createdAt_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  createdAt_lt?: InputMaybe<Scalars['String']['input']>;
+  createdAt_lte?: InputMaybe<Scalars['String']['input']>;
+  createdAt_not?: InputMaybe<Scalars['String']['input']>;
+  createdAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  createdBy?: InputMaybe<Scalars['String']['input']>;
+  createdBy_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  createdBy_not?: InputMaybe<Scalars['String']['input']>;
+  createdBy_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  deletedAt?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_gt?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_gte?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  deletedAt_lt?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_lte?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_not?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dv?: InputMaybe<Scalars['Int']['input']>;
+  dv_gt?: InputMaybe<Scalars['Int']['input']>;
+  dv_gte?: InputMaybe<Scalars['Int']['input']>;
+  dv_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  dv_lt?: InputMaybe<Scalars['Int']['input']>;
+  dv_lte?: InputMaybe<Scalars['Int']['input']>;
+  dv_not?: InputMaybe<Scalars['Int']['input']>;
+  dv_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  history_action?: InputMaybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>;
+  history_action_in?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>>>;
+  history_action_not?: InputMaybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>;
+  history_action_not_in?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigHistoryRecordHistoryActionType>>>;
+  history_date?: InputMaybe<Scalars['String']['input']>;
+  history_date_gt?: InputMaybe<Scalars['String']['input']>;
+  history_date_gte?: InputMaybe<Scalars['String']['input']>;
+  history_date_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  history_date_lt?: InputMaybe<Scalars['String']['input']>;
+  history_date_lte?: InputMaybe<Scalars['String']['input']>;
+  history_date_not?: InputMaybe<Scalars['String']['input']>;
+  history_date_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  history_id?: InputMaybe<Scalars['String']['input']>;
+  history_id_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  history_id_not?: InputMaybe<Scalars['String']['input']>;
+  history_id_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  newId?: InputMaybe<Scalars['JSON']['input']>;
+  newId_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  newId_not?: InputMaybe<Scalars['JSON']['input']>;
+  newId_not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  sendDTMFUrl?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_contains?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_contains_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_ends_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_ends_with_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sendDTMFUrl_not?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_contains?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_contains_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_ends_with_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sendDTMFUrl_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_starts_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  sender?: InputMaybe<Scalars['JSON']['input']>;
+  sender_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  sender_not?: InputMaybe<Scalars['JSON']['input']>;
+  sender_not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_gt?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_gte?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  updatedAt_lt?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_lte?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_not?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  updatedBy?: InputMaybe<Scalars['String']['input']>;
+  updatedBy_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  updatedBy_not?: InputMaybe<Scalars['String']['input']>;
+  updatedBy_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  v?: InputMaybe<Scalars['Int']['input']>;
+  v_gt?: InputMaybe<Scalars['Int']['input']>;
+  v_gte?: InputMaybe<Scalars['Int']['input']>;
+  v_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  v_lt?: InputMaybe<Scalars['Int']['input']>;
+  v_lte?: InputMaybe<Scalars['Int']['input']>;
+  v_not?: InputMaybe<Scalars['Int']['input']>;
+  v_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+};
+
+export type B2CAppIntercomConfigHistoryRecordWhereUniqueInput = {
+  id: Scalars['ID']['input'];
+};
+
+export type B2CAppIntercomConfigHistoryRecordsCreateInput = {
+  data?: InputMaybe<B2CAppIntercomConfigHistoryRecordCreateInput>;
+};
+
+export type B2CAppIntercomConfigHistoryRecordsUpdateInput = {
+  data?: InputMaybe<B2CAppIntercomConfigHistoryRecordUpdateInput>;
+  id: Scalars['ID']['input'];
+};
+
+export type B2CAppIntercomConfigRelateToOneInput = {
+  connect?: InputMaybe<B2CAppIntercomConfigWhereUniqueInput>;
+  create?: InputMaybe<B2CAppIntercomConfigCreateInput>;
+  disconnect?: InputMaybe<B2CAppIntercomConfigWhereUniqueInput>;
+  disconnectAll?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type B2CAppIntercomConfigUpdateInput = {
+  accessToken?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  createdBy?: InputMaybe<UserRelateToOneInput>;
+  deletedAt?: InputMaybe<Scalars['String']['input']>;
+  dv?: InputMaybe<Scalars['Int']['input']>;
+  newId?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl?: InputMaybe<Scalars['String']['input']>;
+  sender?: InputMaybe<SenderFieldInput>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+  updatedBy?: InputMaybe<UserRelateToOneInput>;
+  v?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type B2CAppIntercomConfigWhereInput = {
+  AND?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigWhereInput>>>;
+  OR?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigWhereInput>>>;
+  accessToken?: InputMaybe<Scalars['String']['input']>;
+  accessToken_contains?: InputMaybe<Scalars['String']['input']>;
+  accessToken_contains_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_ends_with?: InputMaybe<Scalars['String']['input']>;
+  accessToken_ends_with_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  accessToken_not?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_contains?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_contains_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_ends_with_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  accessToken_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  accessToken_not_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  accessToken_starts_with?: InputMaybe<Scalars['String']['input']>;
+  accessToken_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  createdAt_gt?: InputMaybe<Scalars['String']['input']>;
+  createdAt_gte?: InputMaybe<Scalars['String']['input']>;
+  createdAt_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  createdAt_lt?: InputMaybe<Scalars['String']['input']>;
+  createdAt_lte?: InputMaybe<Scalars['String']['input']>;
+  createdAt_not?: InputMaybe<Scalars['String']['input']>;
+  createdAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  createdBy?: InputMaybe<UserWhereInput>;
+  createdBy_is_null?: InputMaybe<Scalars['Boolean']['input']>;
+  deletedAt?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_gt?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_gte?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  deletedAt_lt?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_lte?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_not?: InputMaybe<Scalars['String']['input']>;
+  deletedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  dv?: InputMaybe<Scalars['Int']['input']>;
+  dv_gt?: InputMaybe<Scalars['Int']['input']>;
+  dv_gte?: InputMaybe<Scalars['Int']['input']>;
+  dv_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  dv_lt?: InputMaybe<Scalars['Int']['input']>;
+  dv_lte?: InputMaybe<Scalars['Int']['input']>;
+  dv_not?: InputMaybe<Scalars['Int']['input']>;
+  dv_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  id_in?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  id_not?: InputMaybe<Scalars['ID']['input']>;
+  id_not_in?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  newId?: InputMaybe<Scalars['String']['input']>;
+  newId_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  newId_not?: InputMaybe<Scalars['String']['input']>;
+  newId_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sendDTMFUrl?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_contains?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_contains_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_ends_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_ends_with_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sendDTMFUrl_not?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_contains?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_contains_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_ends_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_ends_with_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  sendDTMFUrl_not_starts_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_not_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_starts_with?: InputMaybe<Scalars['String']['input']>;
+  sendDTMFUrl_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  sender?: InputMaybe<SenderFieldInput>;
+  sender_in?: InputMaybe<Array<InputMaybe<SenderFieldInput>>>;
+  sender_not?: InputMaybe<SenderFieldInput>;
+  sender_not_in?: InputMaybe<Array<InputMaybe<SenderFieldInput>>>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_gt?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_gte?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  updatedAt_lt?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_lte?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_not?: InputMaybe<Scalars['String']['input']>;
+  updatedAt_not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  updatedBy?: InputMaybe<UserWhereInput>;
+  updatedBy_is_null?: InputMaybe<Scalars['Boolean']['input']>;
+  v?: InputMaybe<Scalars['Int']['input']>;
+  v_gt?: InputMaybe<Scalars['Int']['input']>;
+  v_gte?: InputMaybe<Scalars['Int']['input']>;
+  v_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+  v_lt?: InputMaybe<Scalars['Int']['input']>;
+  v_lte?: InputMaybe<Scalars['Int']['input']>;
+  v_not?: InputMaybe<Scalars['Int']['input']>;
+  v_not_in?: InputMaybe<Array<InputMaybe<Scalars['Int']['input']>>>;
+};
+
+export type B2CAppIntercomConfigWhereUniqueInput = {
+  id: Scalars['ID']['input'];
+};
+
+export type B2CAppIntercomConfigsCreateInput = {
+  data?: InputMaybe<B2CAppIntercomConfigCreateInput>;
+};
+
+export type B2CAppIntercomConfigsUpdateInput = {
+  data?: InputMaybe<B2CAppIntercomConfigUpdateInput>;
   id: Scalars['ID']['input'];
 };
 
@@ -10052,6 +10422,7 @@ export type B2CAppUpdateInput = {
   dv?: InputMaybe<Scalars['Int']['input']>;
   importId?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig?: InputMaybe<B2CAppIntercomConfigRelateToOneInput>;
   isBleBeaconBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBleCentralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBlePeripheralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -10194,6 +10565,8 @@ export type B2CAppWhereInput = {
   importRemoteSystem_not_starts_with_i?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem_starts_with?: InputMaybe<Scalars['String']['input']>;
   importRemoteSystem_starts_with_i?: InputMaybe<Scalars['String']['input']>;
+  intercomConfig?: InputMaybe<B2CAppIntercomConfigWhereInput>;
+  intercomConfig_is_null?: InputMaybe<Scalars['Boolean']['input']>;
   isBleBeaconBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
   isBleBeaconBgAllowed_not?: InputMaybe<Scalars['Boolean']['input']>;
   isBleCentralBgAllowed?: InputMaybe<Scalars['Boolean']['input']>;
@@ -45805,6 +46178,14 @@ export type Mutation = {
   createB2CAppHistoryRecord?: Maybe<B2CAppHistoryRecord>;
   /**  Create multiple B2CAppHistoryRecord items.  */
   createB2CAppHistoryRecords?: Maybe<Array<Maybe<B2CAppHistoryRecord>>>;
+  /**  Create a single B2CAppIntercomConfig item.  */
+  createB2CAppIntercomConfig?: Maybe<B2CAppIntercomConfig>;
+  /**  Create a single B2CAppIntercomConfigHistoryRecord item.  */
+  createB2CAppIntercomConfigHistoryRecord?: Maybe<B2CAppIntercomConfigHistoryRecord>;
+  /**  Create multiple B2CAppIntercomConfigHistoryRecord items.  */
+  createB2CAppIntercomConfigHistoryRecords?: Maybe<Array<Maybe<B2CAppIntercomConfigHistoryRecord>>>;
+  /**  Create multiple B2CAppIntercomConfig items.  */
+  createB2CAppIntercomConfigs?: Maybe<Array<Maybe<B2CAppIntercomConfig>>>;
   /**  Create multiple B2CAppProperty items.  */
   createB2CAppProperties?: Maybe<Array<Maybe<B2CAppProperty>>>;
   /**  Create a single B2CAppProperty item.  */
@@ -47019,6 +47400,14 @@ export type Mutation = {
   deleteB2CAppHistoryRecord?: Maybe<B2CAppHistoryRecord>;
   /**  Delete multiple B2CAppHistoryRecord items by ID.  */
   deleteB2CAppHistoryRecords?: Maybe<Array<Maybe<B2CAppHistoryRecord>>>;
+  /**  Delete a single B2CAppIntercomConfig item by ID.  */
+  deleteB2CAppIntercomConfig?: Maybe<B2CAppIntercomConfig>;
+  /**  Delete a single B2CAppIntercomConfigHistoryRecord item by ID.  */
+  deleteB2CAppIntercomConfigHistoryRecord?: Maybe<B2CAppIntercomConfigHistoryRecord>;
+  /**  Delete multiple B2CAppIntercomConfigHistoryRecord items by ID.  */
+  deleteB2CAppIntercomConfigHistoryRecords?: Maybe<Array<Maybe<B2CAppIntercomConfigHistoryRecord>>>;
+  /**  Delete multiple B2CAppIntercomConfig items by ID.  */
+  deleteB2CAppIntercomConfigs?: Maybe<Array<Maybe<B2CAppIntercomConfig>>>;
   /**  Delete multiple B2CAppProperty items by ID.  */
   deleteB2CAppProperties?: Maybe<Array<Maybe<B2CAppProperty>>>;
   /**  Delete a single B2CAppProperty item by ID.  */
@@ -49008,6 +49397,7 @@ export type Mutation = {
    */
   sendB2BAppPushMessage?: Maybe<SendB2BAppPushMessageOutput>;
   sendB2CAppPushMessage?: Maybe<SendB2CAppPushMessageOutput>;
+  sendDTMFToB2CApp?: Maybe<SendDtmfToB2CAppOutput>;
   /**
    * Sends message of specified type to specified contact
    *
@@ -51450,6 +51840,14 @@ export type Mutation = {
   updateB2CAppHistoryRecord?: Maybe<B2CAppHistoryRecord>;
   /**  Update multiple B2CAppHistoryRecord items by ID.  */
   updateB2CAppHistoryRecords?: Maybe<Array<Maybe<B2CAppHistoryRecord>>>;
+  /**  Update a single B2CAppIntercomConfig item by ID.  */
+  updateB2CAppIntercomConfig?: Maybe<B2CAppIntercomConfig>;
+  /**  Update a single B2CAppIntercomConfigHistoryRecord item by ID.  */
+  updateB2CAppIntercomConfigHistoryRecord?: Maybe<B2CAppIntercomConfigHistoryRecord>;
+  /**  Update multiple B2CAppIntercomConfigHistoryRecord items by ID.  */
+  updateB2CAppIntercomConfigHistoryRecords?: Maybe<Array<Maybe<B2CAppIntercomConfigHistoryRecord>>>;
+  /**  Update multiple B2CAppIntercomConfig items by ID.  */
+  updateB2CAppIntercomConfigs?: Maybe<Array<Maybe<B2CAppIntercomConfig>>>;
   /**  Update multiple B2CAppProperty items by ID.  */
   updateB2CAppProperties?: Maybe<Array<Maybe<B2CAppProperty>>>;
   /**  Update a single B2CAppProperty item by ID.  */
@@ -53043,6 +53441,26 @@ export type MutationCreateB2CAppHistoryRecordArgs = {
 
 export type MutationCreateB2CAppHistoryRecordsArgs = {
   data?: InputMaybe<Array<InputMaybe<B2CAppHistoryRecordsCreateInput>>>;
+};
+
+
+export type MutationCreateB2CAppIntercomConfigArgs = {
+  data?: InputMaybe<B2CAppIntercomConfigCreateInput>;
+};
+
+
+export type MutationCreateB2CAppIntercomConfigHistoryRecordArgs = {
+  data?: InputMaybe<B2CAppIntercomConfigHistoryRecordCreateInput>;
+};
+
+
+export type MutationCreateB2CAppIntercomConfigHistoryRecordsArgs = {
+  data?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigHistoryRecordsCreateInput>>>;
+};
+
+
+export type MutationCreateB2CAppIntercomConfigsArgs = {
+  data?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigsCreateInput>>>;
 };
 
 
@@ -56086,6 +56504,26 @@ export type MutationDeleteB2CAppHistoryRecordsArgs = {
 };
 
 
+export type MutationDeleteB2CAppIntercomConfigArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteB2CAppIntercomConfigHistoryRecordArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteB2CAppIntercomConfigHistoryRecordsArgs = {
+  ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+};
+
+
+export type MutationDeleteB2CAppIntercomConfigsArgs = {
+  ids?: InputMaybe<Array<Scalars['ID']['input']>>;
+};
+
+
 export type MutationDeleteB2CAppPropertiesArgs = {
   ids?: InputMaybe<Array<Scalars['ID']['input']>>;
 };
@@ -58911,6 +59349,11 @@ export type MutationSendB2CAppPushMessageArgs = {
 };
 
 
+export type MutationSendDtmfToB2CAppArgs = {
+  data: SendDtmfToB2CAppInput;
+};
+
+
 export type MutationSendMessageArgs = {
   data: SendMessageInput;
 };
@@ -59394,6 +59837,28 @@ export type MutationUpdateB2CAppHistoryRecordArgs = {
 
 export type MutationUpdateB2CAppHistoryRecordsArgs = {
   data?: InputMaybe<Array<InputMaybe<B2CAppHistoryRecordsUpdateInput>>>;
+};
+
+
+export type MutationUpdateB2CAppIntercomConfigArgs = {
+  data?: InputMaybe<B2CAppIntercomConfigUpdateInput>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateB2CAppIntercomConfigHistoryRecordArgs = {
+  data?: InputMaybe<B2CAppIntercomConfigHistoryRecordUpdateInput>;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateB2CAppIntercomConfigHistoryRecordsArgs = {
+  data?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigHistoryRecordsUpdateInput>>>;
+};
+
+
+export type MutationUpdateB2CAppIntercomConfigsArgs = {
+  data?: InputMaybe<Array<InputMaybe<B2CAppIntercomConfigsUpdateInput>>>;
 };
 
 
@@ -75902,6 +76367,10 @@ export type Query = {
   B2CAppBuildHistoryRecord?: Maybe<B2CAppBuildHistoryRecord>;
   /**  Search for the B2CAppHistoryRecord item with the matching ID.  */
   B2CAppHistoryRecord?: Maybe<B2CAppHistoryRecord>;
+  /**  Search for the B2CAppIntercomConfig item with the matching ID.  */
+  B2CAppIntercomConfig?: Maybe<B2CAppIntercomConfig>;
+  /**  Search for the B2CAppIntercomConfigHistoryRecord item with the matching ID.  */
+  B2CAppIntercomConfigHistoryRecord?: Maybe<B2CAppIntercomConfigHistoryRecord>;
   /**  Search for the B2CAppProperty item with the matching ID.  */
   B2CAppProperty?: Maybe<B2CAppProperty>;
   /**  Search for the B2CAppPropertyHistoryRecord item with the matching ID.  */
@@ -76506,6 +76975,10 @@ export type Query = {
   _B2CAppBuildsMeta?: Maybe<_ListMeta>;
   /**  Retrieve the meta-data for the B2CAppHistoryRecord list.  */
   _B2CAppHistoryRecordsMeta?: Maybe<_ListMeta>;
+  /**  Retrieve the meta-data for the B2CAppIntercomConfigHistoryRecord list.  */
+  _B2CAppIntercomConfigHistoryRecordsMeta?: Maybe<_ListMeta>;
+  /**  Retrieve the meta-data for the B2CAppIntercomConfig list.  */
+  _B2CAppIntercomConfigsMeta?: Maybe<_ListMeta>;
   /**  Retrieve the meta-data for the B2CAppProperty list.  */
   _B2CAppPropertiesMeta?: Maybe<_ListMeta>;
   /**  Retrieve the meta-data for the B2CAppPropertyHistoryRecord list.  */
@@ -77112,6 +77585,10 @@ export type Query = {
   _allB2CAppBuildsMeta?: Maybe<_QueryMeta>;
   /**  Perform a meta-query on all B2CAppHistoryRecord items which match the where clause.  */
   _allB2CAppHistoryRecordsMeta?: Maybe<_QueryMeta>;
+  /**  Perform a meta-query on all B2CAppIntercomConfigHistoryRecord items which match the where clause.  */
+  _allB2CAppIntercomConfigHistoryRecordsMeta?: Maybe<_QueryMeta>;
+  /**  Perform a meta-query on all B2CAppIntercomConfig items which match the where clause.  */
+  _allB2CAppIntercomConfigsMeta?: Maybe<_QueryMeta>;
   /**  Perform a meta-query on all B2CAppProperty items which match the where clause.  */
   _allB2CAppPropertiesMeta?: Maybe<_QueryMeta>;
   /**  Perform a meta-query on all B2CAppPropertyHistoryRecord items which match the where clause.  */
@@ -77770,6 +78247,10 @@ export type Query = {
   allB2CAppBuilds?: Maybe<Array<Maybe<B2CAppBuild>>>;
   /**  Search for all B2CAppHistoryRecord items which match the where clause.  */
   allB2CAppHistoryRecords?: Maybe<Array<Maybe<B2CAppHistoryRecord>>>;
+  /**  Search for all B2CAppIntercomConfigHistoryRecord items which match the where clause.  */
+  allB2CAppIntercomConfigHistoryRecords?: Maybe<Array<Maybe<B2CAppIntercomConfigHistoryRecord>>>;
+  /**  Search for all B2CAppIntercomConfig items which match the where clause.  */
+  allB2CAppIntercomConfigs?: Maybe<Array<Maybe<B2CAppIntercomConfig>>>;
   /**  Search for all B2CAppProperty items which match the where clause.  */
   allB2CAppProperties?: Maybe<Array<Maybe<B2CAppProperty>>>;
   /**  Search for all B2CAppPropertyHistoryRecord items which match the where clause.  */
@@ -78769,6 +79250,16 @@ export type QueryB2CAppBuildHistoryRecordArgs = {
 
 export type QueryB2CAppHistoryRecordArgs = {
   where: B2CAppHistoryRecordWhereUniqueInput;
+};
+
+
+export type QueryB2CAppIntercomConfigArgs = {
+  where: B2CAppIntercomConfigWhereUniqueInput;
+};
+
+
+export type QueryB2CAppIntercomConfigHistoryRecordArgs = {
+  where: B2CAppIntercomConfigHistoryRecordWhereUniqueInput;
 };
 
 
@@ -80454,6 +80945,26 @@ export type Query_AllB2CAppHistoryRecordsMetaArgs = {
   skip?: InputMaybe<Scalars['Int']['input']>;
   sortBy?: InputMaybe<Array<SortB2CAppHistoryRecordsBy>>;
   where?: InputMaybe<B2CAppHistoryRecordWhereInput>;
+};
+
+
+export type Query_AllB2CAppIntercomConfigHistoryRecordsMetaArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  sortBy?: InputMaybe<Array<SortB2CAppIntercomConfigHistoryRecordsBy>>;
+  where?: InputMaybe<B2CAppIntercomConfigHistoryRecordWhereInput>;
+};
+
+
+export type Query_AllB2CAppIntercomConfigsMetaArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  sortBy?: InputMaybe<Array<SortB2CAppIntercomConfigsBy>>;
+  where?: InputMaybe<B2CAppIntercomConfigWhereInput>;
 };
 
 
@@ -83499,6 +84010,26 @@ export type QueryAllB2CAppHistoryRecordsArgs = {
   skip?: InputMaybe<Scalars['Int']['input']>;
   sortBy?: InputMaybe<Array<SortB2CAppHistoryRecordsBy>>;
   where?: InputMaybe<B2CAppHistoryRecordWhereInput>;
+};
+
+
+export type QueryAllB2CAppIntercomConfigHistoryRecordsArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  sortBy?: InputMaybe<Array<SortB2CAppIntercomConfigHistoryRecordsBy>>;
+  where?: InputMaybe<B2CAppIntercomConfigHistoryRecordWhereInput>;
+};
+
+
+export type QueryAllB2CAppIntercomConfigsArgs = {
+  first?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Scalars['String']['input']>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  skip?: InputMaybe<Scalars['Int']['input']>;
+  sortBy?: InputMaybe<Array<SortB2CAppIntercomConfigsBy>>;
+  where?: InputMaybe<B2CAppIntercomConfigWhereInput>;
 };
 
 
@@ -89925,6 +90456,30 @@ export enum SendB2CAppPushMessageType {
   VoipIncomingCallMessage = 'VOIP_INCOMING_CALL_MESSAGE'
 }
 
+export type SendDtmfToB2CAppData = {
+  /** Code for opening intercom, same which was sent in voip call */
+  dtmfCode: Scalars['String']['input'];
+};
+
+export type SendDtmfToB2CAppInput = {
+  app: B2CAppWhereUniqueInput;
+  /** Same "callId" which been sent in sendVoIPStartMessage */
+  callId: Scalars['String']['input'];
+  /** Token which was received in push */
+  callStatusToken: Scalars['String']['input'];
+  data: SendDtmfToB2CAppData;
+  dv: Scalars['Int']['input'];
+  organization: OrganizationWhereUniqueInput;
+  property: PropertyWhereUniqueInput;
+  sender: SenderFieldInput;
+};
+
+export type SendDtmfToB2CAppOutput = {
+  __typename?: 'SendDTMFToB2CAppOutput';
+  /** "OK" string, otherwise an error will be thrown */
+  status: Scalars['String']['output'];
+};
+
 export type SendMessageInput = {
   dv: Scalars['Int']['input'];
   emailFrom?: InputMaybe<Scalars['String']['input']>;
@@ -91940,6 +92495,50 @@ export enum SortB2CAppHistoryRecordsBy {
   VDesc = 'v_DESC'
 }
 
+export enum SortB2CAppIntercomConfigHistoryRecordsBy {
+  CreatedAtAsc = 'createdAt_ASC',
+  CreatedAtDesc = 'createdAt_DESC',
+  DeletedAtAsc = 'deletedAt_ASC',
+  DeletedAtDesc = 'deletedAt_DESC',
+  DvAsc = 'dv_ASC',
+  DvDesc = 'dv_DESC',
+  HistoryActionAsc = 'history_action_ASC',
+  HistoryActionDesc = 'history_action_DESC',
+  HistoryDateAsc = 'history_date_ASC',
+  HistoryDateDesc = 'history_date_DESC',
+  IdAsc = 'id_ASC',
+  IdDesc = 'id_DESC',
+  SendDtmfUrlAsc = 'sendDTMFUrl_ASC',
+  SendDtmfUrlDesc = 'sendDTMFUrl_DESC',
+  UpdatedAtAsc = 'updatedAt_ASC',
+  UpdatedAtDesc = 'updatedAt_DESC',
+  VAsc = 'v_ASC',
+  VDesc = 'v_DESC'
+}
+
+export enum SortB2CAppIntercomConfigsBy {
+  AccessTokenAsc = 'accessToken_ASC',
+  AccessTokenDesc = 'accessToken_DESC',
+  CreatedAtAsc = 'createdAt_ASC',
+  CreatedAtDesc = 'createdAt_DESC',
+  CreatedByAsc = 'createdBy_ASC',
+  CreatedByDesc = 'createdBy_DESC',
+  DeletedAtAsc = 'deletedAt_ASC',
+  DeletedAtDesc = 'deletedAt_DESC',
+  DvAsc = 'dv_ASC',
+  DvDesc = 'dv_DESC',
+  IdAsc = 'id_ASC',
+  IdDesc = 'id_DESC',
+  SendDtmfUrlAsc = 'sendDTMFUrl_ASC',
+  SendDtmfUrlDesc = 'sendDTMFUrl_DESC',
+  UpdatedAtAsc = 'updatedAt_ASC',
+  UpdatedAtDesc = 'updatedAt_DESC',
+  UpdatedByAsc = 'updatedBy_ASC',
+  UpdatedByDesc = 'updatedBy_DESC',
+  VAsc = 'v_ASC',
+  VDesc = 'v_DESC'
+}
+
 export enum SortB2CAppPropertiesBy {
   AddressKeyAsc = 'addressKey_ASC',
   AddressKeyDesc = 'addressKey_DESC',
@@ -92011,6 +92610,8 @@ export enum SortB2CAppsBy {
   ImportIdDesc = 'importId_DESC',
   ImportRemoteSystemAsc = 'importRemoteSystem_ASC',
   ImportRemoteSystemDesc = 'importRemoteSystem_DESC',
+  IntercomConfigAsc = 'intercomConfig_ASC',
+  IntercomConfigDesc = 'intercomConfig_DESC',
   IsBleBeaconBgAllowedAsc = 'isBleBeaconBgAllowed_ASC',
   IsBleBeaconBgAllowedDesc = 'isBleBeaconBgAllowed_DESC',
   IsBleCentralBgAllowedAsc = 'isBleCentralBgAllowed_ASC',

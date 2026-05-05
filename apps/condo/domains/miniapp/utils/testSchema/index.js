@@ -39,12 +39,25 @@ const { B2BAccessTokenAdmin: B2BAccessTokenAdminGQL } = require('@condo/domains/
 const { B2BAccessTokenReadonly: B2BAccessTokenReadonlyGQL } = require('@condo/domains/miniapp/gql')
 const { B2BAccessTokenReadonlyAdmin: B2BAccessTokenReadonlyAdminGQL } = require('@condo/domains/miniapp/gql')
 const { AppMessageSetting: AppMessageSettingGQL } = require('@condo/domains/miniapp/gql')
-const { SEND_B2B_APP_PUSH_MESSAGE_MUTATION } = require('@condo/domains/miniapp/gql')
+const { SEND_B2B_APP_PUSH_MESSAGE_MUTATION, SEND_DTMF_TO_B2C_APP_MUTATION } = require('@condo/domains/miniapp/gql')
 const { CustomField: CustomFieldGQL } = require('@condo/domains/miniapp/gql')
 const { CustomValue: CustomValueGQL } = require('@condo/domains/miniapp/gql')
 
 const { B2BAppPosIntegrationConfig: B2BAppPosIntegrationConfigGQL } = require('@condo/domains/miniapp/gql')
 const { B2CAppAccessRightSet: B2CAppAccessRightSetGQL } = require('@condo/domains/miniapp/gql')
+const { 
+    B2CAppIntercomConfig: B2CAppIntercomConfigGQL,
+    B2CAppIntercomConfigAdmin: B2CAppIntercomConfigAdminGQL,
+ } = require('@condo/domains/miniapp/gql')
+
+const { createTestContact } = require('@condo/domains/contact/utils/testSchema')
+const { createTestResident } = require('@condo/domains/resident/utils/testSchema')
+
+const { createTestPhone, makeClientWithResidentUser } = require('@condo/domains/user/utils/testSchema')
+const { makeLoggedInAdminClient } = require('@open-condo/keystone/test.utils')
+
+const { FLAT_UNIT_TYPE } = require('@condo/domains/property/constants/common')
+
 /* AUTOGENERATE MARKER <IMPORT> */
 
 function randomChoice (options) {
@@ -86,6 +99,8 @@ const CustomValue = generateGQLTestUtils(CustomValueGQL)
 
 const B2BAppPosIntegrationConfig = generateGQLTestUtils(B2BAppPosIntegrationConfigGQL)
 const B2CAppAccessRightSet = generateGQLTestUtils(B2CAppAccessRightSetGQL)
+const B2CAppIntercomConfig = generateGQLTestUtils(B2CAppIntercomConfigGQL)
+const B2CAppIntercomConfigAdmin = generateGQLTestUtils(B2CAppIntercomConfigAdminGQL)
 /* AUTOGENERATE MARKER <CONST> */
 
 async function allMiniAppsByTestClient (client, organization, extraAttrs) {
@@ -847,6 +862,85 @@ async function updateTestB2CAppAccessRightSet (client, id, extraAttrs = {}) {
     return [obj, attrs]
 }
 
+async function sendDTMFToB2CAppByTestClient (client, app, extraAttrs = {}) {
+    if (!client) throw new Error('no client')
+    if (!app || !app.id) throw new Error('no app')
+
+    const extraData = extraAttrs?.data ?? {}
+
+    const sender = { dv: 1, fingerprint: faker.random.alphaNumeric(8) }
+
+    const attrs = {
+        dv: 1,
+        sender,
+        app: { id: app.id },
+        callId: faker.random.alphaNumeric(8),
+        ...extraAttrs,
+        data: {
+            dtmfCode: faker.random.alphaNumeric(8),
+            ...extraData
+        }
+    }
+
+    const { data, errors } = await client.mutate(SEND_DTMF_TO_B2C_APP_MUTATION, { data: attrs })
+    throwIfError(data, errors)
+    return [data.result, attrs]
+}
+
+async function createTestB2CAppIntercomConfig (client, extraAttrs = {}) {
+    if (!client) throw new Error('no client')
+    const sender = { dv: 1, fingerprint: faker.random.alphaNumeric(8) }
+
+    const attrs = {
+        dv: 1,
+        sender,
+        sendDTMFUrl: faker.internet.url(),
+        accessToken: faker.random.alphaNumeric(32),
+        ...extraAttrs,
+    }
+    const obj = await B2CAppIntercomConfig.create(client, attrs)
+    return [obj, attrs]
+}
+
+async function updateTestB2CAppIntercomConfig (client, id, extraAttrs = {}) {
+    if (!client) throw new Error('no client')
+    if (!id) throw new Error('no id')
+    const sender = { dv: 1, fingerprint: faker.random.alphaNumeric(8) }
+
+    const attrs = {
+        dv: 1,
+        sender,
+        ...extraAttrs,
+    }
+    const obj = await B2CAppIntercomConfig.update(client, id, attrs)
+    return [obj, attrs]
+}
+
+async function prepareUserWithVerifiedResidentAndContact ({ admin, organization, property, unitName, unitType }) {
+    if (!admin) admin = await makeLoggedInAdminClient()
+    if (!unitName) unitName = faker.random.alphaNumeric(8)
+    if (!unitType) unitType = FLAT_UNIT_TYPE
+    
+    const phone = createTestPhone()
+    const userClient = await makeClientWithResidentUser({}, { phone })
+    const [contact] = await createTestContact(admin, organization, property, {
+        unitName: unitName,
+        unitType: unitType,
+        isVerified: true,
+        phone: phone,
+    })
+    const [resident] = await createTestResident(admin, userClient.user, property, {
+        unitName: unitName,
+        unitType: unitType,
+    })
+
+    return {
+        user: userClient.user,
+        contact,
+        resident,
+    }
+}
+
 /* AUTOGENERATE MARKER <FACTORY> */
 
 module.exports = {
@@ -875,6 +969,9 @@ module.exports = {
     AppMessageSetting, createTestAppMessageSetting, updateTestAppMessageSetting,
     B2BAppPosIntegrationConfig, createTestB2BAppPosIntegrationConfig, updateTestB2BAppPosIntegrationConfig,
     B2CAppAccessRightSet, createTestB2CAppAccessRightSet, updateTestB2CAppAccessRightSet,
-    sendVoIPCallStartMessageByTestClient, sendVoIPCallCancelMessageByTestClient
+    sendVoIPCallStartMessageByTestClient, sendVoIPCallCancelMessageByTestClient,
+    sendDTMFToB2CAppByTestClient,
+    B2CAppIntercomConfig, B2CAppIntercomConfigAdmin, createTestB2CAppIntercomConfig, updateTestB2CAppIntercomConfig,
+    prepareUserWithVerifiedResidentAndContact,
 /* AUTOGENERATE MARKER <EXPORTS> */
 }
