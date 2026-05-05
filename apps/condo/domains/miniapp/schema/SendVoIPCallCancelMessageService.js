@@ -20,8 +20,9 @@ const {
     checkLimits,
     getInitialLogContext,
     getLogInfoFn,
+    SEND_VOIP_CALL_CANCEL_MESSAGE_CANCEL_REASON_ANSWERED, SEND_VOIP_CALL_CANCEL_MESSAGE_CANCEL_REASON_ENDED, CANCEL_REASON_TO_CALL_STATUS,
 } = require('@condo/domains/miniapp/utils/sendVoIPCallMessage')
-const { setCallStatus, isCallIdValid, CALL_STATUS_STARTED, MIN_CALL_ID_LENGTH, MAX_CALL_ID_LENGTH, getCallStatus, CALL_STATUS_ANSWERED, CALL_STATUS_ENDED } = require('@condo/domains/miniapp/utils/voip')
+const { setCallStatus, isCallIdValid, CALL_STATUS_STARTED, MIN_CALL_ID_LENGTH, MAX_CALL_ID_LENGTH, getCallStatus } = require('@condo/domains/miniapp/utils/voip')
 const { CANCELED_CALL_MESSAGE_PUSH_TYPE } = require('@condo/domains/notification/constants/constants')
 const { UNIT_TYPES } = require('@condo/domains/property/constants/common')
 const { RedisGuard } = require('@condo/domains/user/utils/serverSchema/guards')
@@ -68,14 +69,6 @@ function validateInput ({ context, logContext, args }) {
     if (!isCallIdValid(callId)) {
         throw new GQLError(ERRORS.INVALID_CALL_ID, context)
     }
-}
-
-const SEND_VOIP_CALL_CANCEL_MESSAGE_CANCEL_REASON_ANSWERED = 'answered'
-const SEND_VOIP_CALL_CANCEL_MESSAGE_CANCEL_REASON_ENDED = 'ended'
-
-const CANCEL_REASON_TO_CALL_STATUS = {
-    [SEND_VOIP_CALL_CANCEL_MESSAGE_CANCEL_REASON_ENDED]: CALL_STATUS_ENDED,
-    [SEND_VOIP_CALL_CANCEL_MESSAGE_CANCEL_REASON_ANSWERED]: CALL_STATUS_ANSWERED,
 }
 
 const SendVoIPCallCancelMessageService = new GQLCustomSchema('SendVoIPCallCancelMessageService', {
@@ -170,7 +163,7 @@ const SendVoIPCallCancelMessageService = new GQLCustomSchema('SendVoIPCallCancel
                     validateInput({ context, logContext, args })
 
                     // 1) Check B2CApp and B2CAppProperty
-                    const { b2cAppId, b2cAppName } = await getAppInfo({ context, propertyNotFoundError: ERRORS.PROPERTY_NOT_FOUND, logContext, addressKey, app }) 
+                    const { b2cAppId, b2cAppName, hasSendDTMFUrl } = await getAppInfo({ context, propertyNotFoundError: ERRORS.PROPERTY_NOT_FOUND, logContext, addressKey, app }) 
 
                     // 2) Get verified residents
                     const { 
@@ -204,6 +197,7 @@ const SendVoIPCallCancelMessageService = new GQLCustomSchema('SendVoIPCallCancel
                                 context, resident, contact, user, property,
                                 dv, sender, callData, b2cApp: { id: b2cAppId, name: b2cAppName },
                                 voipIncomingCallId: callStatus.startingMessagesIdsByUserIds[user.id],
+                                hasSendDTMFUrl,
                             })
                         })
                 
