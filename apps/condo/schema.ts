@@ -30657,6 +30657,29 @@ export type GetResidentExistenceByPhoneAndAddressOutput = {
   hasResidentOnAddress: Scalars['Boolean']['output'];
 };
 
+export enum GetVoIpCallStatusCallStatus {
+  CallStatusAnswered = 'CALL_STATUS_ANSWERED',
+  CallStatusEnded = 'CALL_STATUS_ENDED',
+  CallStatusStarted = 'CALL_STATUS_STARTED'
+}
+
+export type GetVoIpCallStatusInput = {
+  /** Should be "addressKey" of B2CAppProperty / Property for which you want to send message */
+  addressKey: Scalars['String']['input'];
+  app: B2CAppWhereUniqueInput;
+  callId: Scalars['String']['input'];
+  callStatusToken: Scalars['String']['input'];
+  dv: Scalars['Int']['input'];
+  organization: OrganizationWhereUniqueInput;
+  sender: SenderFieldInput;
+};
+
+export type GetVoIpCallStatusOutput = {
+  __typename?: 'GetVoIPCallStatusOutput';
+  /** Status of call or null if status not found */
+  status: GetVoIpCallStatusCallStatus;
+};
+
 /**  Entries of mass planned and emergency incidents with water, electricity, etc.  */
 export type Incident = {
   __typename?: 'Incident';
@@ -78997,6 +79020,28 @@ export type Query = {
    */
   getPhoneByConfirmPhoneActionToken?: Maybe<GetPhoneByConfirmPhoneActionTokenOutput>;
   getResidentExistenceByPhoneAndAddress?: Maybe<GetResidentExistenceByPhoneAndAddressOutput>;
+  /**
+   * Mutation to get status of call status. Cancel push message might not come / take a long time.
+   *
+   *
+   *
+   * **Errors**
+   *
+   * Following objects will be presented in `extensions` property of thrown error
+   *
+   * `{
+   *   "code": "BAD_USER_INPUT",
+   *   "type": "INVALID_CALL_ID",
+   *   "message": "\"callId\" contains invalid characters or does not has length between 1 and 300"
+   * }`
+   *
+   * `{
+   *   "code": "NOT_FOUND",
+   *   "type": "CALL_NOT_FOUND",
+   *   "message": "Call not found or expired"
+   * }`
+   */
+  getVoIPCallStatus?: Maybe<GetVoIpCallStatusOutput>;
   predictTicketClassification?: Maybe<TicketClassifier>;
   /**
    * Returns id of BankCostItem corresponding to specified payment purpose string
@@ -86797,6 +86842,11 @@ export type QueryGetPhoneByConfirmPhoneActionTokenArgs = {
 
 export type QueryGetResidentExistenceByPhoneAndAddressArgs = {
   data: GetResidentExistenceByPhoneAndAddressInput;
+};
+
+
+export type QueryGetVoIpCallStatusArgs = {
+  data: GetVoIpCallStatusInput;
 };
 
 
